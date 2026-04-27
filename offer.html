@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reveal — Подписка на сервис</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0f; color: #fff; line-height: 1.6; }
+
+  .header { text-align: center; padding: 3rem 1.5rem 2rem; background: radial-gradient(ellipse at top, rgba(210,40,130,0.15) 0%, transparent 60%); border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .logo-wrap { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 1rem; }
+  .brand { font-size: 28px; font-weight: 600; background: linear-gradient(135deg, #fff, #e0287e); background-clip: text; -webkit-background-clip: text; color: transparent; letter-spacing: -0.3px; }
+  .tagline { color: rgba(255,255,255,0.55); font-size: 15px; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Plans */
+  .plans-section { padding: 3rem 0 2rem; }
+  .section-title { font-size: 22px; font-weight: 500; margin-bottom: 0.4rem; }
+  .section-sub { color: rgba(255,255,255,0.45); font-size: 14px; margin-bottom: 2rem; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 1.5rem; }
+  .plan { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 1.5rem; position: relative; transition: transform 0.2s ease, border-color 0.2s; }
+  .plan:hover { border-color: rgba(210,40,130,0.5); transform: translateY(-3px); }
+  .plan.popular { border: 2px solid #e0287e; background: rgba(210,40,130,0.08); }
+  .pop-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #e0287e; font-size: 11px; padding: 4px 14px; border-radius: 40px; white-space: nowrap; font-weight: 600; letter-spacing: 0.3px; box-shadow: 0 4px 12px rgba(224,40,126,0.3); }
+  .plan-name { font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px; color: rgba(255,255,255,0.5); margin-bottom: 0.5rem; }
+  .plan-price { font-size: 40px; font-weight: 600; line-height: 1; }
+  .plan-price span { font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.5); }
+  .plan-per { font-size: 12px; color: rgba(255,255,255,0.4); margin: 6px 0 1rem; }
+  .plan-features { list-style: none; font-size: 13px; color: rgba(255,255,255,0.7); }
+  .plan-features li { padding: 4px 0; display: flex; align-items: center; gap: 6px; }
+  .plan-features li::before { content: "✓"; color: #e0287e; font-weight: bold; display: inline-block; width: 18px; }
+  .tg-btn { display: inline-flex; align-items: center; gap: 10px; background: #e0287e; color: #fff; padding: 14px 32px; border-radius: 40px; text-decoration: none; font-size: 15px; font-weight: 600; margin-top: 1.2rem; transition: background 0.2s, transform 0.1s; box-shadow: 0 8px 20px rgba(224,40,126,0.25); }
+  .tg-btn:hover { background: #c01f6b; transform: scale(0.98); opacity: 1; }
+
+  /* Info sections */
+  .info-section { padding: 2rem 0; border-top: 1px solid rgba(255,255,255,0.06); }
+  .info-section h2 { font-size: 19px; font-weight: 600; margin-bottom: 1rem; color: #e0287e; letter-spacing: -0.2px; }
+  .info-section h3 { font-size: 15px; font-weight: 600; margin: 1.3rem 0 0.5rem; color: rgba(255,255,255,0.9); }
+  .info-section p { font-size: 14px; color: rgba(255,255,255,0.65); margin-bottom: 0.7rem; line-height: 1.5; }
+  .info-section ol, .info-section ul { font-size: 14px; color: rgba(255,255,255,0.65); padding-left: 1.4rem; margin-bottom: 0.8rem; }
+  .info-section li { margin-bottom: 0.3rem; }
+  .highlight { background: rgba(210,40,130,0.1); border-left: 3px solid #e0287e; border-radius: 12px; padding: 1rem 1.2rem; margin: 1.2rem 0; font-size: 14px; color: rgba(255,255,255,0.8); backdrop-filter: blur(2px); }
+
+  .contacts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 1rem; }
+  .contact-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1rem 1.2rem; font-size: 14px; }
+  .contact-card .label { font-size: 10px; color: rgba(255,255,255,0.4); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.7px; }
+  .contact-card a { color: #e0287e; text-decoration: none; font-weight: 500; }
+  .contact-card a:hover { text-decoration: underline; }
+
+  .footer { border-top: 1px solid rgba(255,255,255,0.07); padding: 2rem 1.5rem; text-align: center; font-size: 12px; color: rgba(255,255,255,0.3); }
+  .footer a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+  .footer a:hover { color: #e0287e; }
+
+  @media (max-width: 640px) {
+    .plans { gap: 12px; }
+    .plan { padding: 1.2rem; }
+    .plan-price { font-size: 34px; }
+    .container { padding: 0 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-wrap">
+    <div class="brand">Reveal</div>
+  </div>
+  <p class="tagline">Закрытое женское сообщество в Telegram — поддержка, инсайты, безопасность</p>
+</div>
+
+<div class="container">
+
+  <!-- ОПИСАНИЕ УСЛУГИ + ТАРИФЫ -->
+  <div class="plans-section">
+    <div class="section-title">Подписка на сервис Reveal</div>
+    <div class="section-sub">Доступ ко всем возможностям сообщества без ограничений</div>
+
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-name">1 месяц</div>
+        <div class="plan-price">159 <span>₽</span></div>
+        <div class="plan-per">≈5,3 ₽ в день</div>
+        <ul class="plan-features">
+          <li>Публикация постов</li>
+          <li>Просмотр ленты</li>
+          <li>Реакции и комментарии</li>
+          <li>Поиск по городу и уровню риска</li>
+          <li>Анонимные публикации</li>
+        </ul>
+      </div>
+      <div class="plan popular">
+        <div class="pop-badge">🔥 Выгоднее всего</div>
+        <div class="plan-name">3 месяца</div>
+        <div class="plan-price">259 <span>₽</span></div>
+        <div class="plan-per">≈2,9 ₽ в день · экономия 38 ₽</div>
+        <ul class="plan-features">
+          <li>Публикация постов</li>
+          <li>Просмотр ленты</li>
+          <li>Реакции и комментарии</li>
+          <li>Поиск по городу и риску</li>
+          <li>Анонимные публикации</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="plan-name">1 год</div>
+        <div class="plan-price">459 <span>₽</span></div>
+        <div class="plan-per">≈1,3 ₽ в день · экономия 1 049 ₽</div>
+        <ul class="plan-features">
+          <li>Публикация постов</li>
+          <li>Просмотр ленты</li>
+          <li>Реакции и комментарии</li>
+          <li>Поиск по городу и риску</li>
+          <li>Анонимные публикации</li>
+        </ul>
+      </div>
+    </div>
+
+    <a class="tg-btn" href="https://t.me/Revealll_Bot">✨ Открыть в Telegram и оформить подписку</a>
+  </div>
+
+  <!-- ОФОРМЛЕНИЕ ЗАКАЗА -->
+  <div class="info-section">
+    <h2>📋 Порядок оформления и сроки</h2>
+    <p>Подписка активируется только через официального Telegram-бота <strong>@Revealll_Bot</strong>.</p>
+    <h3>Как оформить подписку:</h3>
+    <ol>
+      <li>Откройте бот <strong>@Revealll_Bot</strong> и напишите <code>/start</code></li>
+      <li>Ознакомьтесь с Пользовательским соглашением и Политикой обработки данных, примите условия</li>
+      <li>Нажмите кнопку «💎 Подписка» и выберите подходящий тариф (1 мес / 3 мес / 1 год)</li>
+      <li>Перейдите по защищённой ссылке на страницу оплаты (Робокасса)</li>
+      <li>Оплатите удобным способом (карта, электронные деньги и др.)</li>
+      <li>Доступ откроется автоматически в течение нескольких секунд после успешной оплаты</li>
+    </ol>
+    <div class="highlight">
+      ⚡ Срок активации: моментально после подтверждения платежа. При технических задержках — напишите в поддержку /support в боте.
+    </div>
+  </div>
+
+  <!-- ОПЛАТА -->
+  <div class="info-section">
+    <h2>💳 Условия и способы оплаты</h2>
+    <p>Все платежи принимаются через авторизованный платёжный сервис <strong>Робокасса (Robokassa)</strong>. Доступные способы:</p>
+    <ul>
+      <li>Банковские карты (Visa, Mastercard, МИР, Maestro)</li>
+      <li>Электронные кошельки (ЮMoney, QIWI и др.)</li>
+      <li>Интернет-банкинг (Сбербанк Онлайн, Альфа-Клик и т.д.)</li>
+      <li>Наличные через терминалы и другие методы, доступные на странице оплаты</li>
+    </ul>
+    <p>Передача данных карты происходит на защищённой странице платёжного шлюза, продавец не получает и не хранит информацию о вашей карте.</p>
+    <p>Валюта расчётов: <strong>российский рубль (RUB)</strong>.</p>
+  </div>
+
+  <!-- ОКАЗАНИЕ УСЛУГ -->
+  <div class="info-section">
+    <h2>📱 Порядок оказания услуг</h2>
+    <p>Reveal — это цифровая услуга, предоставляющая доступ к закрытому женскому Telegram-сообществу. Модерация и поддержка работают ежедневно.</p>
+    <h3>Что входит в подписку:</h3>
+    <ul>
+      <li><strong>Публикация постов</strong> — возможность размещать анонимные или открытые истории, вопросы, советы.</li>
+      <li><strong>Просмотр ленты</strong> — чтение публикаций других участниц с фильтрацией по городу и уровню риска (бытовой, психологический, физический).</li>
+      <li><strong>Реакции и комментарии</strong> — поддержка участниц, обсуждения в корректной и безопасной среде.</li>
+      <li><strong>Поиск по контенту</strong> — находить публикации по геолокации и тематическим категориям.</li>
+      <li><strong>Анонимность</strong> — каждый пользователь сам решает, публиковать пост открыто или без привязки к имени.</li>
+    </ul>
+    <p>Доступ предоставляется бессрочно в рамках оплаченного периода (день-в-день). Сервис доступен 24/7, за исключением плановых технических работ (о которых уведомляем заранее).</p>
+    <div class="highlight">
+      📌 Требования: активный Telegram-аккаунт. Все функции работают на любой платформе (iOS, Android, PC).
+    </div>
+  </div>
+
+  <!-- ВОЗВРАТ (полный и подробный, юридически доработан) -->
+  <div class="info-section">
+    <h2>↩️ Возврат и отказ от покупки</h2>
+
+    <h3>Отказ до начала оказания услуги</h3>
+    <p>Если оплата произошла, но по техническим причинам доступ к сервису не был предоставлен (нет активации в течение 1 часа) — вы имеете право на <strong>полный возврат</strong> уплаченной суммы. Для этого свяжитесь с поддержкой.</p>
+
+    <h3>Отказ после активации подписки</h3>
+    <p>В соответствии с п. 4 ст. 26.1 Закона РФ «О защите прав потребителей» и ст. 782 ГК РФ, потребитель вправе отказаться от услуги в любое время до окончания срока подписки. При отказе после начала использования возврат осуществляется <strong>пропорционально неиспользованному периоду</strong> (за вычетом дней, в течение которых услуга была доступна).</p>
+    <p><strong>Пример расчёта:</strong> оплачена подписка 30 дней за 159 ₽, использовано 10 дней. Возврат = 159 ₽ − (159 ₽ ÷ 30 × 10) = 159 ₽ − 53 ₽ = 106 ₽.</p>
+
+    <h3>Пошаговый алгоритм возврата средств</h3>
+    <ol>
+      <li>Подготовьте заявление на возврат (в свободной форме) с указанием: Telegram ID, даты оплаты, суммы, выбранного тарифа и причины отказа.</li>
+      <li>Направьте заявление на почту <strong>vxdhdh1@gmail.com</strong> с темой письма: «Возврат средств — Reveal».</li>
+      <li>Служба поддержки подтвердит получение в течение <strong>2 рабочих дней</strong>.</li>
+      <li>Решение по возврату принимается в течение <strong>10 рабочих дней</strong> с момента регистрации заявления.</li>
+      <li>Денежные средства возвращаются на исходные платёжные реквизиты в течение <strong>10 рабочих дней</strong> после принятия положительного решения.</li>
+    </ol>
+
+    <div class="highlight">
+      ✅ Важно: возврат производится без дополнительных удержаний (кроме уже использованного периода). Комиссия платёжного агрегатора не удерживается из суммы возврата, если иное не предусмотрено законодательством.
+    </div>
+
+    <h3>Куда обращаться дополнительно:</h3>
+    <p>Чат поддержки в Telegram: команда <strong>/support</strong> в боте <strong>@Revealll_Bot</strong> (ответ в течение суток).</p>
+  </div>
+
+  <!-- РЕКВИЗИТЫ ПРОДАВЦА (актуальные) -->
+  <div class="info-section">
+    <h2>🏛 Реквизиты продавца</h2>
+    <div class="contacts-grid">
+      <div class="contact-card">
+        <div class="label">Продавец (Исполнитель)</div>
+        <strong>Самозанятый Шумайлов Дмитрий Алексеевич</strong>
+      </div>
+      <div class="contact-card">
+        <div class="label">ИНН</div>
+        245727183741
+      </div>
+      <div class="contact-card">
+        <div class="label">Электронная почта</div>
+        <a href="mailto:vxdhdh1@gmail.com">vxdhdh1@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="label">Telegram-бот</div>
+        <a href="https://t.me/Revealll_Bot" target="_blank">@Revealll_Bot</a> (команда /support)
+      </div>
+    </div>
+  </div>
+
+  <!-- ПЕРСОНАЛЬНЫЕ ДАННЫЕ / 152-ФЗ -->
+  <div class="info-section">
+    <h2>🔒 Политика обработки персональных данных</h2>
+    <p>Обработка персональных данных осуществляется в строгом соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
+    <h3>Какие данные собираются:</h3>
+    <ul>
+      <li>данные Telegram-аккаунта (ID, username, имя, аватар — только при явном согласии);</li>
+      <li>тексты публикаций, комментарии и реакции, которые вы оставляете;</li>
+      <li>технические данные: время взаимодействия с ботом, метаданные для модерации;</li>
+      <li>журнал согласий (версии документов, дата и факт принятия условий).</li>
+    </ul>
+    <h3>Цели обработки:</h3>
+    <ul>
+      <li>идентификация и предоставление доступа к сервису;</li>
+      <li>модерация контента и обеспечение безопасности участниц;</li>
+      <li>выполнение юридических требований (хранение согласий, налоговый учёт);</li>
+      <li>улучшение работы сервиса и поддержка пользователей.</li>
+    </ul>
+    <h3>Хранение и удаление данных:</h3>
+    <p>Все данные хранятся на серверах, расположенных на территории РФ. Пользователь вправе запросить удаление своих данных, направив письменный запрос на <a href="mailto:vxdhdh1@gmail.com" style="color:#e0287e;">vxdhdh1@gmail.com</a>. Данные удаляются в течение 30 календарных дней, за исключением журнала согласий (хранится 3 года согласно 152-ФЗ). Полная версия политики конфиденциальности доступна в боте по команде <strong>/privacy</strong>.</p>
+  </div>
+
+  <!-- ДОПОЛНИТЕЛЬНЫЙ БЛОК ПО БЕЗОПАСНОСТИ И ССЫЛКИ -->
+  <div class="info-section">
+    <h2>🛡 Безопасность и конфиденциальность</h2>
+    <p>Сообщество Reveal — пространство свободное от осуждения и насилия. Мы не передаём ваши личные данные третьим лицам, кроме случаев, прямо предусмотренных законом. Все финансовые транзакции проходят через PCI DSS сертифицированного провайдера Робокасса.</p>
+    <p>Если вы заметили нарушение или нуждаетесь в психологической поддержке — внутри сообщества есть модераторы и возможность анонимно обратиться к администратору.</p>
+  </div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  © 2026 Reveal · Самозанятый Шумайлов Дмитрий Алексеевич · ИНН 245727183741<br><br>
+  <a href="https://t.me/Revealll_Bot" target="_blank">🔗 Telegram-бот @Revealll_Bot</a> &nbsp;·&nbsp;
+  <a href="mailto:vxdhdh1@gmail.com">📧 vxdhdh1@gmail.com</a> &nbsp;·&nbsp;
+  <a href="#" style="opacity:0.6;">Пользовательское соглашение (в боте)</a>
+</div>
+
+</body>
+</html>
